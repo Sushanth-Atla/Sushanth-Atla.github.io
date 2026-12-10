@@ -1,0 +1,1058 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ThermoJacket | Heated outerwear for every generation</title>
+<meta name="description" content="ThermoJacket makes heated outerwear with premium fabric and stitching. Lite and Full lines, per-style prices, materials, and our plan. Help us choose the logo and designs.">
+<meta name="theme-color" content="#1E3A2B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* ---------- Color tokens ----------
+   Your palette: #79B791 sage, #ABD1B5 tint, #EDF4ED mint, #D7263D red, #512500 brown.
+   Added for range and contrast: warm white, grays, and a deep pine green.
+   Every text pair was checked against WCAG AA (4.5:1 text, 3:1 graphics). */
+:root{
+  --bg:#FBF8F2;          /* warm white: main background */
+  --paper:#F4F1EA;       /* warm gray-white: alternate sections */
+  --gray-100:#ECEAE4;    /* light gray: table stripes, dividers */
+  --line:#D6D1C7;        /* gray borders (decorative) */
+  --surface:#EDF4ED;     /* palette mint */
+  --tint:#ABD1B5;        /* palette light sage */
+  --sage:#79B791;        /* palette sage: fills only, with dark text */
+  --red:#D7263D;         /* palette red: button fill with white text */
+  --red-strong:#B51E33;  /* darker red: hover and red text */
+  --brown:#512500;       /* palette brown: headings and dark pills */
+  --pine:#1E3A2B;        /* deep pine: dark sections and the splash */
+  --pine-2:#27493A;      /* lighter pine: cards on dark sections */
+  --ink:#2B2A26;         /* body text */
+  --muted:#55544D;       /* secondary text */
+  --graph:#8A8880;       /* chart gray (graphics only) */
+  --radius:14px;
+  --shadow:0 1px 2px rgba(43,42,38,.08),0 6px 20px rgba(43,42,38,.07);
+  --scene:linear-gradient(135deg,#27493A 0%,#512500 100%);   /* swapped to photos in JS */
+  --head:"Space Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --body:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body);overflow-x:hidden;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+img,svg{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--head);color:var(--brown);line-height:1.15;margin:0 0 .5em}
+h1{font-size:2.1rem;letter-spacing:-.02em}
+h2{font-size:1.65rem;letter-spacing:-.01em}
+h3{font-size:1.12rem}
+p{margin:0 0 1em}
+a{color:var(--brown)}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.skip{position:absolute;left:16px;top:-60px;background:var(--brown);color:#fff;padding:8px 12px;border-radius:8px;z-index:100}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--brown);outline-offset:3px;border-radius:4px}
+section{padding:48px 0;border-top:1px solid var(--line)}
+section.alt{background:var(--paper)}
+section.tinted{background:var(--surface)}
+section.dark{background:var(--pine);color:#fff;border-top:0}
+section.dark h2,section.dark h3{color:#fff}
+section.dark p{color:#E4EDE6}
+.eyebrow{font:600 .8rem/1.2 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--brown);margin:0 0 10px}
+section.dark .eyebrow{color:var(--tint)}
+.lead{font-size:1.1rem}
+.muted{color:var(--muted)}
+.sec-intro{max-width:68ch;color:var(--muted);margin-bottom:24px}
+.ico{width:24px;height:24px;flex:none}
+figure{margin:0}
+figcaption{font-size:.9rem;color:var(--muted);margin-top:10px}
+
+/* ---------- Header ---------- */
+.top{position:sticky;top:0;z-index:50;background:rgba(251,248,242,.97);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.top .wrap{display:flex;align-items:center;gap:10px;min-height:60px}
+.test-mark{display:flex;align-items:center;gap:8px;text-decoration:none;flex:none}
+.test-mark svg{width:38px;height:38px}
+.test-mark span{font:600 .78rem var(--body);color:var(--brown);display:none}
+.brand{font:700 1.05rem var(--head);color:var(--brown);text-decoration:none;white-space:nowrap}
+.nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-left:auto;padding:4px 0;max-width:100%}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;font-size:.92rem;font-weight:500;padding:8px 10px;border-radius:999px;color:var(--ink)}
+.nav a:hover{background:var(--surface);color:var(--brown)}
+
+/* ---------- Buttons and chips ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 20px;border-radius:10px;font:600 1rem var(--body);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:var(--red-strong)}
+.btn-sage{background:var(--sage);color:var(--ink)}
+.btn-sage:hover{background:var(--tint)}
+.btn-white{background:#fff;color:var(--pine)}
+.btn-white:hover{background:var(--tint)}
+.btn-ghost{background:transparent;color:var(--brown);border-color:var(--brown)}
+.btn-ghost:hover{background:var(--brown);color:#fff}
+
+/* ---------- Full-bleed splash with scene backgrounds ---------- */
+.splash{position:relative;min-height:88vh;min-height:88svh;display:flex;align-items:flex-end;color:#fff;background-color:var(--pine);background-image:linear-gradient(180deg,rgba(16,26,20,.2) 0%,rgba(16,26,20,.5) 40%,rgba(16,26,20,.9) 100%),var(--scene);background-size:cover;background-position:center;padding:110px 0 48px;border-top:0;transition:background-image .6s ease}
+.splash h1{color:#fff;font-size:2.5rem;margin-bottom:12px}
+.splash .lead{color:#fff;max-width:56ch}
+.splash .eyebrow{color:var(--tint)}
+.splash .cta{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 0}
+.scene-switch{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{min-height:42px;padding:8px 16px;border-radius:999px;border:1px solid #fff;background:transparent;color:#fff;font:600 .92rem var(--body);cursor:pointer}
+.chip:hover{background:rgba(255,255,255,.14)}
+.chip[aria-pressed="true"]{background:#fff;color:var(--pine)}
+
+/* ---------- Start-here and cards ---------- */
+.grid{display:grid;gap:16px;grid-template-columns:1fr}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.card h3{margin-bottom:6px}
+.card p{margin:0;color:var(--muted)}
+.card a.more{display:inline-block;margin-top:12px;font-weight:600}
+.icon-wrap{width:44px;height:44px;border-radius:12px;background:var(--surface);display:grid;place-items:center;margin-bottom:12px;color:var(--brown)}
+.steps3{counter-reset:st;list-style:none;padding:0;margin:0;display:grid;gap:12px;grid-template-columns:1fr}
+.steps3 li{counter-increment:st;display:flex;gap:14px;align-items:flex-start;background:var(--surface);border-radius:12px;padding:16px}
+.steps3 li::before{content:counter(st);flex:none;font:700 1.1rem/38px var(--head);width:38px;height:38px;border-radius:50%;background:var(--brown);color:#fff;text-align:center}
+.steps3 strong{color:var(--brown)}
+
+/* ---------- Scenes with photo slots ---------- */
+.photo{position:relative;min-height:190px;border-radius:var(--radius) var(--radius) 0 0;background-color:var(--surface);background-size:cover;background-position:center;background-image:linear-gradient(180deg,rgba(16,26,20,.05),rgba(16,26,20,.4)),var(--img,none)}
+.photo.city{--img:url("images/city.jpg")}
+.photo.wild{--img:url("images/wilderness.jpg")}
+.scene{border-radius:var(--radius);border:1px solid var(--line);background:var(--bg);overflow:hidden;box-shadow:var(--shadow)}
+.scene-body{padding:18px}
+.scene-body p{margin:0;color:var(--muted)}
+
+/* ---------- Lineup cards ---------- */
+.lineup{display:grid;gap:14px;grid-template-columns:1fr}
+.lineup .stack{display:flex;flex-direction:column;gap:14px}
+.lineup .stack > .style{flex:1}
+.style{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow)}
+.style .art{background:var(--surface);border-radius:12px;padding:14px;color:var(--brown)}
+.style .art svg{width:100%;height:auto;max-width:170px;margin:0 auto}
+.style .art{position:relative;aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden}
+.style .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.style h3{margin:0;font-size:1.08rem}
+.style p{margin:0;font-size:.95rem;color:var(--muted)}
+.prices{display:flex;flex-wrap:wrap;gap:8px}
+.pill-lite{display:inline-block;font:700 .95rem var(--head);color:var(--brown);background:var(--surface);border:1px solid var(--sage);border-radius:999px;padding:4px 12px}
+.pill-full{display:inline-block;font:700 .95rem var(--head);color:#fff;background:var(--brown);border-radius:999px;padding:4px 12px}
+.badge{display:inline-block;font:600 .74rem var(--body);text-transform:uppercase;letter-spacing:.08em;background:var(--surface);color:var(--brown);border:1px solid var(--sage);border-radius:999px;padding:3px 10px}
+.badge-dark{display:inline-block;font:600 .74rem var(--body);text-transform:uppercase;letter-spacing:.08em;background:var(--red);color:#fff;border-radius:999px;padding:3px 10px}
+.special{border:2px solid var(--brown);background:var(--paper)}
+.special .art{background:var(--bg)}
+.group-note{background:var(--paper);border-radius:var(--radius);padding:20px;margin-top:22px;border-left:4px solid var(--sage)}
+
+/* ---------- Tables ---------- */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg);box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;min-width:440px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 .8rem var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--brown);background:var(--surface)}
+tbody tr:nth-child(even) td{background:var(--paper)}
+td small{display:block;color:var(--muted);font-size:.86rem;margin-top:2px}
+td strong{color:var(--brown)}
+tr:last-child td{border-bottom:0}
+
+/* ---------- Materials (dark section) ---------- */
+.specs{display:grid;gap:14px;grid-template-columns:1fr}
+.spec{background:var(--pine-2);border:1px solid rgba(171,209,181,.28);border-radius:var(--radius);padding:18px}
+.spec dl{margin:10px 0 0}
+.spec dt{font:600 .78rem var(--body);text-transform:uppercase;letter-spacing:.08em;color:var(--tint);margin-top:10px}
+.spec dd{margin:2px 0 0;color:#fff}
+.compare-dark{display:grid;gap:14px;grid-template-columns:1fr;margin-top:24px}
+.compare-dark .card{background:var(--pine-2);border-color:rgba(171,209,181,.28);box-shadow:none}
+.compare-dark .card h3{color:#fff}
+.compare-dark .card p{color:#E4EDE6}
+
+/* ---------- Pricing, margins and promises ---------- */
+.facts{display:grid;gap:12px;grid-template-columns:1fr}
+.fact{background:var(--bg);border-left:4px solid var(--red);padding:14px 16px;border-radius:8px;box-shadow:var(--shadow)}
+.fact strong{color:var(--brown)}
+.fact p{margin:4px 0 0;color:var(--muted)}
+.m{display:block;font-size:.86rem;color:var(--muted);font-weight:500}
+.rule{display:grid;gap:12px;grid-template-columns:1fr;margin:20px 0}
+.rule .card{border-top:6px solid var(--sage)}
+.rule .card:nth-child(2){border-top-color:var(--red)}
+.rule .card:nth-child(3){border-top-color:var(--brown)}
+
+/* ---------- Generations, differences, plan ---------- */
+.stages{display:grid;gap:14px;grid-template-columns:1fr}
+.stage{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);position:relative}
+.stage .tag{font:600 .78rem var(--body);text-transform:uppercase;letter-spacing:.1em;color:var(--brown);margin:0 0 6px}
+.stage p{margin:0;color:var(--muted)}
+.dist{list-style:none;counter-reset:d;padding:0;margin:0;display:grid;gap:12px;grid-template-columns:1fr}
+.dist li{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 60px;position:relative}
+.dist li::before{counter-increment:d;content:counter(d);position:absolute;left:14px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font:700 .95rem/32px var(--head);text-align:center}
+.dist strong{color:var(--brown)}
+.steps{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;gap:12px;grid-template-columns:1fr}
+.steps li{counter-increment:s;display:flex;gap:14px;background:var(--surface);border-radius:12px;padding:16px;align-items:flex-start}
+.steps li::before{content:counter(s);flex:none;font:700 1.15rem/40px var(--head);width:40px;height:40px;border-radius:10px;background:var(--brown);color:#fff;text-align:center}
+.steps strong{color:var(--brown)}
+.lite-note{background:var(--paper);border-radius:var(--radius);padding:20px;margin-top:22px;border-left:4px solid var(--sage)}
+
+/* ---------- Promotion ---------- */
+.promo{display:grid;gap:16px;grid-template-columns:1fr}
+.promo .card{border-top:6px solid var(--red)}
+.promo .card:nth-child(2){border-top-color:var(--sage)}
+.promo .card:nth-child(3){border-top-color:var(--brown)}
+.promo .card ul{margin:10px 0 0;padding-left:1.15em;color:var(--muted)}
+.tag{font:600 .78rem var(--body);text-transform:uppercase;letter-spacing:.1em;color:var(--brown);margin:0 0 4px}
+.def{background:var(--surface);border-radius:var(--radius);padding:20px}
+
+/* ---------- Research ---------- */
+.stats{display:grid;gap:12px;grid-template-columns:1fr}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat strong{font:700 1.25rem var(--head);color:var(--brown);display:block}
+.stat span{color:var(--muted);font-size:.95rem}
+.split{display:grid;gap:20px;grid-template-columns:1fr}
+.chart-wrap{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.chart-wrap svg{width:100%;height:auto}
+
+/* ---------- Votes and waitlist ---------- */
+.vote{display:grid;gap:16px;grid-template-columns:1fr}
+.vote .card{display:flex;flex-direction:column;gap:10px}
+.vote .card .btn{margin-top:auto;align-self:flex-start}
+.pending{font-size:.88rem;color:var(--muted);margin:0;background:var(--paper);border-radius:8px;padding:8px 10px}
+.waitlist{background:var(--pine);color:#fff;border-radius:var(--radius);padding:24px;display:grid;gap:18px;grid-template-columns:1fr}
+.waitlist h2{color:#fff}
+.waitlist p{color:#E4EDE6;margin:0}
+.waitlist ul{margin:0;padding-left:1.15em;color:#E4EDE6}
+.waitlist .pending{background:rgba(255,255,255,.12);color:#E4EDE6}
+
+/* ---------- Q&A ---------- */
+.qa-group{font:700 .8rem var(--body);text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:26px 0 10px}
+.qa-group:first-of-type{margin-top:0}
+details{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:0 18px;margin-bottom:10px}
+details[open]{padding-bottom:14px}
+summary{cursor:pointer;font:600 1rem/1.4 var(--body);color:var(--brown);padding:14px 28px 14px 0;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:0;top:9px;font-size:1.4rem;line-height:1;color:var(--red-strong)}
+details[open] summary::after{content:"\2212"}
+details p{margin:0;color:var(--ink)}
+.todo{background:var(--tint);color:var(--ink);border-radius:6px;padding:1px 6px;font-weight:600}
+
+/* ---------- Phone dock and footer ---------- */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:10px;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:var(--bg);border-top:1px solid var(--line)}
+.dock .btn{flex:1;min-height:46px;padding:10px 12px;font-size:.95rem}
+footer{background:var(--paper);border-top:1px solid var(--line);padding:28px 0}
+footer p{font-size:.9rem;color:var(--muted);margin:0 0 8px}
+
+.app-grid{display:grid;gap:16px;grid-template-columns:1fr}
+.app-card ul{margin:10px 0 0;padding-left:1.15em;color:var(--muted)}
+.app-card li{margin-bottom:6px}
+.app-card .tag{margin-bottom:6px}
+.app-card.full-app{border-top:6px solid var(--red)}
+@media (min-width:720px){.app-grid{grid-template-columns:1fr 1fr}}
+@keyframes glow{0%,100%{opacity:.6}50%{opacity:1}}
+.heat{animation:glow 3.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .heat{animation:none}
+  .btn,.splash{transition:none}
+}
+
+/* ---------- Tablet and laptop layouts ---------- */
+@media (min-width:720px){
+  body{padding-bottom:0}
+  .dock{display:none}
+  section{padding:68px 0}
+  h1{font-size:2.8rem}
+  .splash h1{font-size:3.6rem}
+  .splash{padding:130px 0 64px}
+  .test-mark span{display:inline}
+  .grid.two{grid-template-columns:repeat(2,1fr)}
+  .grid.four{grid-template-columns:repeat(2,1fr)}
+  .scenes{grid-template-columns:repeat(2,1fr)}
+  .lineup{grid-template-columns:repeat(2,1fr)}
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .rule{grid-template-columns:repeat(3,1fr)}
+  .specs{grid-template-columns:repeat(2,1fr)}
+  .compare-dark{grid-template-columns:repeat(3,1fr)}
+  .stages{grid-template-columns:repeat(3,1fr)}
+  .dist{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .steps3{grid-template-columns:repeat(3,1fr)}
+  .promo{grid-template-columns:repeat(3,1fr)}
+  .split{grid-template-columns:1.2fr .8fr;align-items:start}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .waitlist{grid-template-columns:1.1fr .9fr;align-items:center;padding:32px}
+}
+@media (min-width:1100px){
+  h1{font-size:3.4rem}
+  .splash h1{font-size:4.2rem}
+  .grid.three{grid-template-columns:repeat(3,1fr)}
+  .grid.four{grid-template-columns:repeat(4,1fr)}
+  .lineup{grid-template-columns:repeat(3,1fr)}
+  .vote{grid-template-columns:repeat(3,1fr)}
+  .lineup .stack{grid-column:span 2}
+}
+</style>
+</head>
+<body>
+<!-- Shared shapes and icons. Each lineup image sits over a silhouette from this list, which shows if the image is missing. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="sil-vest" viewBox="0 0 100 100"><path d="M38 12Q50 19 62 12L76 20L76 92L24 92L24 20Z" fill="currentColor"/><rect x="31" y="34" width="14" height="30" rx="4" fill="#D7263D"/><rect x="55" y="34" width="14" height="30" rx="4" fill="#D7263D"/></symbol>
+    <symbol id="sil-jacket" viewBox="0 0 100 100"><path d="M38 12Q50 19 62 12L80 22L92 56L82 60L76 42L76 92L24 92L24 42L18 60L8 56L20 22Z" fill="currentColor"/><rect x="31" y="34" width="14" height="30" rx="4" fill="#D7263D"/><rect x="55" y="34" width="14" height="30" rx="4" fill="#D7263D"/></symbol>
+    <symbol id="sil-puffer" viewBox="0 0 100 100"><path d="M38 12Q50 19 62 12L80 22L92 56L82 60L76 42L76 92L24 92L24 42L18 60L8 56L20 22Z" fill="currentColor"/><path d="M26 42H74M26 52H74M26 62H74M26 72H74M26 82H74" stroke="#ABD1B5" stroke-width="1.6" opacity=".7"/><rect x="31" y="34" width="14" height="30" rx="4" fill="#D7263D"/><rect x="55" y="34" width="14" height="30" rx="4" fill="#D7263D"/></symbol>
+    <symbol id="sil-hood" viewBox="0 0 100 100"><path d="M32 22Q50 -2 68 22L62 28L38 28Z" fill="currentColor"/><path d="M38 12Q50 19 62 12L80 22L92 56L82 60L76 42L76 92L24 92L24 42L18 60L8 56L20 22Z" fill="currentColor"/><rect x="31" y="40" width="14" height="30" rx="4" fill="#D7263D"/><rect x="55" y="40" width="14" height="30" rx="4" fill="#D7263D"/></symbol>
+    <symbol id="i-heat" viewBox="0 0 24 24"><path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-8z" fill="currentColor"/></symbol>
+    <symbol id="i-style" viewBox="0 0 24 24"><path d="M9 3L4 6l2 4 2-1v11h8V9l2 1 2-4-5-3c-.5 1.5-1.5 2-3 2S9.5 4.5 9 3z" fill="currentColor"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 14c3 0 5 2 5 5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-thread" viewBox="0 0 24 24"><path d="M3 8c4 3 14 3 18 0M3 16c4-3 14-3 18 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <!-- Logo test symbol: links down to the logo vote. Replace the final logo here after the vote. -->
+    <a class="test-mark" href="#logo-test" aria-label="Logo test: vote for our final logo">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2A22 22 0 0 0 24 46Z" fill="#512500"/><path d="M24 2A22 22 0 0 1 24 46Z" fill="#D7263D"/><text x="15" y="31" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#fff">A</text><text x="33" y="31" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#fff">B</text></svg>
+      <span>Logo test</span>
+    </a>
+    <a class="brand" href="#top">ThermoJacket</a>
+    <nav class="nav" aria-label="Page sections">
+      <a href="#start">Start</a>
+      <a href="#jackets">Lineup</a>
+      <a href="#materials">Materials</a>
+      <a href="#prices">Prices</a>
+      <a href="#generations">Every generation</a>
+      <a href="#why">Why us</a>
+      <a href="#plan">Our plan</a>
+      <a href="#promo">Promotion</a>
+      <a href="#research">Research</a>
+      <a href="#vote">Vote</a>
+      <a href="#qa">Q&amp;A</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- SPLASH: full-bleed scene background. Photos go in images/ (city.jpg, city-day.jpg, wilderness.jpg). -->
+<section class="splash" id="top" aria-labelledby="hero-title" style="--scene:url('images/city-day.jpg')">
+  <div class="wrap">
+    <p class="eyebrow">Heated outerwear for every generation</p>
+    <h1 id="hero-title">Sleek. Affordable. Instant warmth.</h1>
+    <p class="lead">Premium fabric, careful stitching, and heated panels for campus, city streets, and the wilderness. Lite starts at $114. Full adds sensors and an app that learns how warm you like to be.</p>
+    <div class="cta">
+      <a class="btn btn-red" href="#jackets">See the lineup</a>
+      <a class="btn btn-white" href="#waitlist">Join the waitlist</a>
+    </div>
+    <div class="scene-switch" role="group" aria-label="Choose a background scene">
+      <button type="button" class="chip" data-scene="night" aria-pressed="false">City at night</button>
+      <button type="button" class="chip" data-scene="day" aria-pressed="true">City by day</button>
+      <button type="button" class="chip" data-scene="wild" aria-pressed="false">Wilderness</button>
+    </div>
+  </div>
+</section>
+
+<!-- START HERE: three paths and how to choose -->
+<section id="start" aria-labelledby="start-title">
+  <div class="wrap">
+    <p class="eyebrow">Start here</p>
+    <h2 id="start-title">Find your path</h2>
+    <p class="sec-intro">ThermoJacket is for students first, then for anyone who wants a warm jacket that still looks right years later.</p>
+    <div class="grid three">
+      <article class="card">
+        <div class="icon-wrap"><svg class="ico" aria-hidden="true"><use href="#i-people"/></svg></div>
+        <h3>I'm a college student</h3>
+        <p>Lite lets you try heated wear at $114 and up. Full adds sensors and an app for the most warmth and control.</p>
+        <a class="more" href="#jackets">See the lineup</a>
+      </article>
+      <article class="card">
+        <div class="icon-wrap"><svg class="ico" aria-hidden="true"><use href="#i-heat"/></svg></div>
+        <h3>I walk, commute, or work outside</h3>
+        <p>Full senses the outside temperature and your activity, then adjusts the heat for you. A sensor plan keeps it updated.</p>
+        <a class="more" href="#prices">See Full prices and the plan</a>
+      </article>
+      <article class="card">
+        <div class="icon-wrap"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg></div>
+        <h3>I want one jacket for years</h3>
+        <p>Careful stitching, durable parts, and cuts that do not chase trends. Built for families and generations.</p>
+        <a class="more" href="#generations">Read the long-term plan</a>
+      </article>
+    </div>
+    <div class="app-block" style="margin-top:34px">
+      <h3>Same app, different intelligence</h3>
+      <p class="sec-intro">Both lines use the app, so both have a scale of heat you can set. Full's app goes further: it learns from you and reads the environment.</p>
+      <div class="app-grid">
+        <article class="card app-card">
+          <p class="tag">Lite app · manual controls</p>
+          <h3>You set it, and it holds</h3>
+          <ul>
+            <li>Pick a heat level on a scale, for the chest and back</li>
+            <li>Turn heating on or off, and check the battery level</li>
+            <li>Save your own presets for the things you do most</li>
+          </ul>
+        </article>
+        <article class="card app-card full-app">
+          <p class="tag">Full app · sensors and learning</p>
+          <h3>It learns how warm you like to be</h3>
+          <ul>
+            <li><strong>Everything in Lite</strong>, with heat control for each zone: chest, back, sleeves, cuffs, and hood</li>
+            <li><strong>Reads your surroundings:</strong> outside temperature and your activity adjust the heat automatically</li>
+            <li><strong>Learns from your choices:</strong> each heat setting you pick, in each place and activity, teaches it what you want, and it gets more personal over time</li>
+            <li><strong>Knows when you are indoors and warm:</strong> it lowers or turns off the heat when you step into a warm building</li>
+            <li><strong>Activity presets:</strong> campus walk, game day, and long walk, each shaped by what it has learned</li>
+            <li><strong>Runtime estimate</strong> for the setting you are using now</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+
+    <h3 style="margin-top:34px">How to choose in three steps</h3>
+    <ol class="steps3">
+      <li><div><strong>Pick a line.</strong> Lite has manual heat control. Full adds sensors, an app, and a sensor plan.</div></li>
+      <li><div><strong>Pick a style.</strong> Seven styles, and each one is offered in both lines.</div></li>
+      <li><div><strong>Join the waitlist or vote.</strong> Your answers choose our final logo and designs.</div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- WHERE IT IS WORN: city and wilderness -->
+<section class="alt" id="where" aria-labelledby="where-title">
+  <div class="wrap">
+    <p class="eyebrow">Where it's worn</p>
+    <h2 id="where-title">Campus, city, and wilderness</h2>
+    <p class="sec-intro">Winter looks different in each place. Every style is cut for casual days in the cold: warm enough to stand still at a game, light enough to walk all day, and never bulky workwear.</p>
+    <div class="grid scenes">
+      <figure class="scene">
+        <!-- Photo: images/city.jpg -->
+        <div class="photo city" role="img" aria-label="A snowy city street at night, with lit lamps and people walking"></div>
+        <div class="scene-body">
+          <h3>City</h3>
+          <p>Campus walks, bus stops, and late classes. Slim, casual cuts that layer over a hoodie.</p>
+        </div>
+      </figure>
+      <figure class="scene">
+        <!-- Photo: images/wilderness.jpg -->
+        <div class="photo wild" role="img" aria-label="Snow-covered pine trees in front of snowy mountains under a clear blue sky"></div>
+        <div class="scene-body">
+          <h3>Wilderness</h3>
+          <p>Trail walks and snow days in the pines. Casual layers for moving, not expedition gear.</p>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- LINEUP: seven styles, each in Lite and Full, with its own prices -->
+<section id="jackets" aria-labelledby="jackets-title">
+  <div class="wrap">
+    <p class="eyebrow">The lineup</p>
+    <h2 id="jackets-title">Seven styles, two lines</h2>
+    <p class="sec-intro">Every style comes in Lite and Full. Lite is the entry line with manual heat control. Full adds sensors, app control, and heat in the sleeves, cuffs, and hood on hooded styles. Each style has its own price, explained under Prices.</p>
+    <p class="muted" style="font-size:.9rem;margin:-8px 0 22px">Jacket images are concept renders until product photos are ready.</p>
+    <div class="lineup">
+      <article class="style">
+        <div class="art"><img src="images/sleeveless.jpg" alt="Sleeveless jacket, concept render" loading="lazy" onerror="this.remove()"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#sil-vest"/></svg></div>
+        <h3>Sleeveless Jacket</h3>
+        <p>A clean vest-style layer with heated chest and back. Runtime about 8 hours (estimate).</p>
+        <div class="prices"><span class="pill-lite">Lite $114</span><span class="pill-full">Full $124</span></div>
+      </article>
+      <article class="style">
+        <div class="art"><img src="images/puffer.jpg" alt="Puffer jacket, concept render" loading="lazy" onerror="this.remove()"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#sil-puffer"/></svg></div>
+        <h3>Puffer</h3>
+        <p>Quilted, lightweight warmth. Sleeved, so runtime is about 5 to 6 hours (estimate).</p>
+        <div class="prices"><span class="pill-lite">Lite $119</span><span class="pill-full">Full $129</span></div>
+      </article>
+      <article class="style">
+        <div class="art"><img src="images/bomber.jpg" alt="Bomber jacket without a hood, concept render" loading="lazy" onerror="this.remove()"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#sil-jacket"/></svg></div>
+        <h3>Bomber, no hood</h3>
+        <p>Classic bomber with rib-knit trim. Sleeved, so runtime is about 5 to 6 hours (estimate).</p>
+        <div class="prices"><span class="pill-lite">Lite $134</span><span class="pill-full">Full $149</span></div>
+      </article>
+      <article class="style">
+        <div class="art"><img src="images/bomber-hood.jpg" alt="Bomber jacket with a hood, concept render" loading="lazy" onerror="this.remove()"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#sil-hood"/></svg></div>
+        <h3>Bomber, hood</h3>
+        <p>The bomber with a hood. Full heats the hood as well as the sleeves and cuffs.</p>
+        <div class="prices"><span class="pill-lite">Lite $142</span><span class="pill-full">Full $164</span></div>
+      </article>
+      <article class="style">
+        <div class="art"><img src="images/aviator.jpg" alt="Aviator jacket without a hood, concept render" loading="lazy" onerror="this.remove()"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#sil-jacket"/></svg></div>
+        <h3>Aviator, no hood</h3>
+        <p>A soft collar and a fit made for active street use. Sleeved, so runtime is about 5 to 6 hours (estimate).</p>
+        <div class="prices"><span class="pill-lite">Lite $138</span><span class="pill-full">Full $154</span></div>
+      </article>
+      <article class="style">
+        <div class="art"><img src="images/aviator-hood.jpg" alt="Aviator jacket with a hood, concept render" loading="lazy" onerror="this.remove()"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#sil-hood"/></svg></div>
+        <h3>Aviator, hood</h3>
+        <p>The aviator with a hood for snow days. Full heats the hood too.</p>
+        <div class="prices"><span class="pill-lite">Lite $149</span><span class="pill-full">Full $174</span></div>
+      </article>
+      <article class="style">
+        <div class="art"><img src="images/parka.jpg" alt="Parka with a hood, concept render" loading="lazy" onerror="this.remove()"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#sil-hood"/></svg></div>
+        <h3>Parka, hood</h3>
+        <p>Our warmest style, with a hood, storm flap, and sealed seams. Sleeved, so runtime is about 5 to 6 hours (estimate).</p>
+        <div class="prices"><span class="pill-lite">Lite $154</span><span class="pill-full">Full $179</span></div>
+      </article>
+      <!-- Limited drop and sensor plan, stacked beside the Parka. On laptops this block spans two columns. -->
+      <div class="stack">
+        <article class="style special">
+          <span class="badge-dark">Limited drop</span>
+          <h3>Full, no subscription</h3>
+          <p>A rare, small run of Full Parkas sold without the sensor plan, for buyers who want Full and no monthly fee. Priced for a margin of about 35%.</p>
+          <div class="prices"><span class="pill-full">$269, no plan</span></div>
+        </article>
+        <article class="style special">
+          <span class="badge">Full sensor plan</span>
+          <h3>Sensors, app, and updates</h3>
+          <p>Full's sensors and app run on a monthly plan: $3.49 a month, dropping to $1.49 after two years of membership. Lite has no plan.</p>
+          <div class="prices"><span class="pill-lite">$3.49 a month</span></div>
+        </article>
+      </div>
+    </div>
+    <div class="group-note">
+      <p><strong>Runtime estimates:</strong> sleeveless styles about 8 hours; sleeved and hooded styles about 5 to 6 hours. These come from our battery sizing and will be tested before launch.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LITE VS FULL: side-by-side -->
+<section class="alt" id="compare" aria-labelledby="compare-title">
+  <div class="wrap">
+    <p class="eyebrow">Lite or Full</p>
+    <h2 id="compare-title">Lite is not the stripped-down version</h2>
+    <p class="sec-intro">Even at our lowest-cost Lite build, the jacket keeps the same premium shell, stitching, removable battery, 2-year warranty, and app. Full adds the sensors and the learning that let it adjust itself.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Feature</th><th scope="col">Lite</th><th scope="col">Full</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Price</th><td>$114 to $154, by style</td><td><strong>$124 to $179 at launch</strong>, then $149 to $209 for new buyers after two years</td></tr>
+          <tr><th scope="row">Shell and stitching</th><td><strong>Same premium shell and flat seams</strong></td><td><strong>Same premium shell and flat seams</strong></td></tr>
+          <tr><th scope="row">Battery, warranty, and repairs</th><td>Removable battery, 2-year heating warranty, 30-day returns, repair service</td><td>Same battery, warranty, returns, and repair service</td></tr>
+          <tr><th scope="row">Heated areas</th><td>Chest and back</td><td><strong>Chest, back, sleeves, and cuffs</strong>, plus the hood on hooded styles</td></tr>
+          <tr><th scope="row">Heat control in the app</th><td>Manual: pick a heat level on a scale</td><td><strong>The same scale, plus automatic adjustment</strong></td></tr>
+          <tr><th scope="row">Learning</th><td>Keeps the presets you set</td><td><strong>Learns from your choices</strong> and gets more personal over time</td></tr>
+          <tr><th scope="row">Environment</th><td>Does not sense its surroundings</td><td><strong>Reads outside temperature and your activity</strong>, and knows when you are warm indoors</td></tr>
+          <tr><th scope="row">Sensors</th><td>None</td><td><strong>Outside temperature, activity, and heart-rate sensing</strong> at rest and during light activity</td></tr>
+          <tr><th scope="row">Subscription</th><td>None</td><td><strong>Sensor plan: $3.49 a month</strong>, dropping to $1.49 after two years</td></tr>
+          <tr><th scope="row">Best for</th><td>Trying heated wear and building a collection</td><td><strong>Daily warmth, commuting, and the full experience</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- MATERIALS AND STITCHING: per style -->
+<section class="dark" id="materials" aria-labelledby="materials-title">
+  <div class="wrap">
+    <p class="eyebrow">Materials and stitching</p>
+    <h2 id="materials-title">Premium fabric, sewn to be comfortable</h2>
+    <p class="sec-intro">Warmth you can feel from the first wear. Every style gets a soft shell, a brushed next-to-skin lining, and flat seams that do not rub. These are our target specifications, and each style's details are below.</p>
+    <div class="specs">
+      <article class="spec">
+        <h3>Sleeveless Jacket</h3>
+        <dl>
+          <dt>Shell</dt><dd>Wind-resistant soft shell</dd>
+          <dt>Stitching</dt><dd>Flatlock seams at the neck and armholes, so nothing rubs under layers</dd>
+        </dl>
+      </article>
+      <article class="spec">
+        <h3>Puffer</h3>
+        <dl>
+          <dt>Shell</dt><dd>Lightweight insulated shell</dd>
+          <dt>Stitching</dt><dd>Box-baffle quilting holds the warmth and keeps the heating panels in place</dd>
+        </dl>
+      </article>
+      <article class="spec">
+        <h3>Bomber, no hood</h3>
+        <dl>
+          <dt>Shell</dt><dd>Water-resistant woven shell</dd>
+          <dt>Stitching</dt><dd>Double-needle seams, with rib-knit collar, cuffs, and hem that keep their shape</dd>
+        </dl>
+      </article>
+      <article class="spec">
+        <h3>Bomber, hood</h3>
+        <dl>
+          <dt>Shell</dt><dd>Water-resistant woven shell with a fully lined hood</dd>
+          <dt>Stitching</dt><dd>Double-needle seams, and a hood stitched to hold its shape in wind</dd>
+        </dl>
+      </article>
+      <article class="spec">
+        <h3>Aviator, no hood</h3>
+        <dl>
+          <dt>Shell</dt><dd>Soft-touch shell with a plush collar</dd>
+          <dt>Stitching</dt><dd>Triple-stitched stress points at the pockets and zip</dd>
+        </dl>
+      </article>
+      <article class="spec">
+        <h3>Aviator, hood</h3>
+        <dl>
+          <dt>Shell</dt><dd>Soft-touch shell with a plush collar and hood</dd>
+          <dt>Stitching</dt><dd>Triple-stitched stress points, and a drawcord hood</dd>
+        </dl>
+      </article>
+      <article class="spec">
+        <h3>Parka, hood</h3>
+        <dl>
+          <dt>Shell</dt><dd>Taped, storm-flap construction</dd>
+          <dt>Stitching</dt><dd>Taped seams and a fleece-lined hood, sealed against wind and wet snow</dd>
+        </dl>
+      </article>
+    </div>
+
+    <h3 style="margin-top:36px">Why this beats what is already out there</h3>
+    <div class="compare-dark">
+      <article class="card">
+        <h3>Good jackets, no heat</h3>
+        <p>Premium outdoor brands such as Patagonia make warm, well-sewn jackets that do not heat.</p>
+      </article>
+      <article class="card">
+        <h3>Heat, but built for work</h3>
+        <p>ORORO and Milwaukee add heating, but their shapes are bulky and rugged, made for job sites.</p>
+      </article>
+      <article class="card">
+        <h3>Premium price</h3>
+        <p>Premium outdoor jackets cost $230 to $450 or more. ThermoJacket puts premium fabric, flat seams, and heat in one jacket at a student price.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PRICES: per style, with margins and the three pricing rules -->
+<section id="prices" class="alt" aria-labelledby="prices-title">
+  <div class="wrap">
+    <p class="eyebrow">Prices and margins</p>
+    <h2 id="prices-title">Every style has its own price</h2>
+    <p class="sec-intro">We did not use one flat price. Each style is priced from its own costs, then rounded to a price that looks right on a shelf or a screen. Lite earns a profit on every sale. Full starts near break-even to win students, and new buyers pay more once the brand has established customers.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Style</th><th scope="col">Lite list price and margin</th><th scope="col">Full at launch and margin</th><th scope="col">Full after two years and margin</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Sleeveless Jacket</th><td><strong>$114</strong><span class="m">18.4% margin</span></td><td><strong>$124</strong><span class="m">−0.8% margin</span></td><td><strong>$149</strong><span class="m">16.1% margin</span></td></tr>
+          <tr><th scope="row">Puffer</th><td><strong>$119</strong><span class="m">17.6% margin</span></td><td><strong>$129</strong><span class="m">−1.6% margin</span></td><td><strong>$154</strong><span class="m">14.9% margin</span></td></tr>
+          <tr><th scope="row">Bomber, no hood</th><td><strong>$134</strong><span class="m">19.4% margin</span></td><td><strong>$149</strong><span class="m">−3.4% margin</span></td><td><strong>$179</strong><span class="m">14.0% margin</span></td></tr>
+          <tr><th scope="row">Bomber, hood</th><td><strong>$142</strong><span class="m">16.9% margin</span></td><td><strong>$164</strong><span class="m">+0.6% margin</span></td><td><strong>$189</strong><span class="m">13.8% margin</span></td></tr>
+          <tr><th scope="row">Aviator, no hood</th><td><strong>$138</strong><span class="m">18.8% margin</span></td><td><strong>$154</strong><span class="m">−2.6% margin</span></td><td><strong>$184</strong><span class="m">14.1% margin</span></td></tr>
+          <tr><th scope="row">Aviator, hood</th><td><strong>$149</strong><span class="m">18.1% margin</span></td><td><strong>$174</strong><span class="m">+3.4% margin</span></td><td><strong>$199</strong><span class="m">15.6% margin</span></td></tr>
+          <tr><th scope="row">Parka, hood</th><td><strong>$154</strong><span class="m">17.5% margin</span></td><td><strong>$179</strong><span class="m">+2.2% margin</span></td><td><strong>$209</strong><span class="m">16.3% margin</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted" style="font-size:.9rem;margin-top:10px">Margin = (price minus full per-jacket cost) divided by price. Lite is measured against our lowest-cost estimate for each style. Full is measured against our expected cost.</p>
+    <div class="group-note">
+      <p><strong>Student card and new buyers:</strong> the 7% student card applies to Lite only, and every Lite style still keeps at least 10% after it. New buyers pay the after-two-years Full price. Owners keep the price they paid.</p>
+    </div>
+
+    <div class="rule">
+      <article class="card">
+        <p class="tag">Lite: profit from day one</p>
+        <h3>About 17% to 19% at list</h3>
+        <p>At list price, every Lite style earns about 17% to 19% on each sale, so the line pays for itself and funds the brand.</p>
+      </article>
+      <article class="card">
+        <p class="tag">Full at launch: penetration pricing</p>
+        <h3>Within 5% of cost</h3>
+        <p>At launch, Full sits within 5% of cost either way. We accept a small loss on some styles to win students. A member's sensor plan covers any loss within two months.</p>
+      </article>
+      <article class="card">
+        <p class="tag">Full after two years: established customers</p>
+        <h3>About 14% to 16% for new buyers</h3>
+        <p>Once the brand has established customers, new buyers pay the after-two-years price, which holds margins at about 14% to 16%. Owners keep the price they paid.</p>
+      </article>
+    </div>
+
+    <div class="facts">
+      <div class="fact"><strong>Sensor plan: $3.49 a month</strong><p>Full's sensors and app. The price drops to $1.49 after two years, a 57% cut, to reward members who stay.</p></div>
+      <div class="fact"><strong>Plan pays for itself in two months</strong><p>At $3.49 a month, two months ($6.98) covers the largest Full loss at launch ($5 on the bomber without a hood), with $1.98 left for app and cloud costs.</p></div>
+      <div class="fact"><strong>Limited drop: $269, no plan</strong><p>A rare run of Full Parkas sold without the sensor plan, priced for about a 35% margin.</p></div>
+      <div class="fact"><strong>30-day returns</strong><p>Return it within 30 days if it does not fit or keep you warm.</p></div>
+      <div class="fact"><strong>2-year heating warranty</strong><p>Covers the heating system for two years from purchase.</p></div>
+      <div class="fact"><strong>Estimated runtime</strong><p>Sleeveless styles about 8 hours. Sleeved and hooded styles about 5 to 6 hours. Estimates until we test them.</p></div>
+      <div class="fact"><strong>Removable battery and liner</strong><p>Take the battery out to charge it and remove the liner to clean it.</p></div>
+      <div class="fact"><strong>A repair service we plan to offer</strong><p>So a favorite jacket can be fixed rather than replaced.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- EVERY GENERATION: the long-term customer -->
+<section id="generations" aria-labelledby="gen-title">
+  <div class="wrap">
+    <p class="eyebrow">Every generation</p>
+    <h2 id="gen-title">Designed to last for decades, not seasons</h2>
+    <p class="sec-intro">Students are our first buyers, not our only ones. ThermoJacket is built to be worn for years, passed on, and still look right when trends change.</p>
+    <div class="stages">
+      <article class="stage">
+        <p class="tag">Now</p>
+        <h3>College students</h3>
+        <p>Lite lets students try heated wear at a low entry price. Full adds sensors and the app. Students who are active on social media help us reach their friends first.</p>
+      </article>
+      <article class="stage">
+        <p class="tag">Next</p>
+        <h3>Working adults and northern families</h3>
+        <p>Commuters, parents, and outdoor fans who want daily warmth, the sensor plan, and repairs. Styles that look at home at work and on weekends.</p>
+      </article>
+      <article class="stage">
+        <p class="tag">Long term</p>
+        <h3>Pieces meant to be passed on</h3>
+        <p>Jackets with replaceable parts, a repair service, and classic cuts that do not chase trends. A future heritage line for buyers across generations.</p>
+      </article>
+    </div>
+    <div class="lite-note">
+      <h3>How Lite leads to a luxury brand</h3>
+      <p>Lite wins students and loyal social-media customers. Those customers move up to Full, and later to our heritage line. Each step brings better fabric, more craftsmanship, and a longer life. That is what our "generational" identity means in practice.</p>
+    </div>
+    <div class="def" style="margin-top:20px">
+      <p class="tag">What makes it last</p>
+      <ul style="margin:8px 0 0;padding-left:1.15em">
+        <li><strong>Replaceable parts:</strong> removable battery and liner, so a worn part is swapped, not the whole jacket.</li>
+        <li><strong>Repairs:</strong> a repair service we plan to offer for the life of each jacket.</li>
+        <li><strong>A look that does not date:</strong> restrained colors and clean lines, with no seasonal logos.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US: competitors and our four differences -->
+<section class="alt" id="why" aria-labelledby="why-title">
+  <div class="wrap">
+    <p class="eyebrow">How we are different</p>
+    <h2 id="why-title">Warm, well made, and priced for real life</h2>
+    <p class="sec-intro">Prices and features come from each brand's website and our research. The North Face's heated range could not be confirmed in our research, so we say so.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Brand</th><th scope="col">Price range</th><th scope="col">Heated?</th><th scope="col">Look</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">ORORO</th><td>$150 to $220</td><td>Yes</td><td>Bulky, technical workwear</td></tr>
+          <tr><th scope="row">Milwaukee</th><td>$200 to $280</td><td>Yes</td><td>Rugged job-site canvas</td></tr>
+          <tr><th scope="row">The North Face</th><td>$250 to $400+</td><td>Not confirmed</td><td>Outdoor, trendy</td></tr>
+          <tr><th scope="row">Patagonia</th><td>$230 to $450+</td><td>No</td><td>Sustainable outdoor</td></tr>
+          <tr><th scope="row"><strong>ThermoJacket</strong></th><td><strong>$114 to $179</strong></td><td><strong>Yes</strong>, with sensors in Full</td><td><strong>High-quality clothing for active street use, with premium stitching</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:32px">What makes ThermoJacket different</h3>
+    <ol class="dist">
+      <li><strong>Pricing.</strong> Every style has its own price. Lite starts at $114, below every brand in the table. Full launches at $124 to $179, below Milwaukee and every premium brand.</li>
+      <li><strong>Design.</strong> High-quality clothing for active street use, cut to wear to class, to a game, or to dinner. Our look draws on street style, with creative liberty so the jackets still look right as fashion changes. Not a bulky workwear look.</li>
+      <li><strong>Functionality.</strong> Full senses the outside temperature and your activity, then adjusts the heat for you. The app lets you set each zone.</li>
+      <li><strong>A look that lasts.</strong> Clean lines and a restrained palette of sage, cream, and brown, so the style does not date as trends change.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- OUR PLAN: market entry -->
+<section id="plan" aria-labelledby="plan-title">
+  <div class="wrap">
+    <p class="eyebrow">Our market plan</p>
+    <h2 id="plan-title">How we enter the market, step by step</h2>
+    <p class="sec-intro">We start where students already buy college apparel, then grow outward. Each step pays for the next one and proves the next market.</p>
+    <ol class="steps">
+      <li><div><strong>Colleges first (bulk sales).</strong> We sell to northern colleges in bulk, alongside their school apparel. Bulk orders bring early volume and credibility.</div></li>
+      <li><div><strong>More large northern campuses.</strong> Our first college partners become references for other campuses, with school marks where a college approves.</div></li>
+      <li><div><strong>Our own online store for everyone.</strong> Students, working adults, and families across cold regions. We add selected retailers as demand grows.</div></li>
+      <li><div><strong>A heritage line.</strong> Once the first three steps work, we launch a longer-lasting luxury line for buyers across generations. This is a plan, not yet tested.</div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- PROMOTION: the three promotional artifacts -->
+<section class="alt" id="promo" aria-labelledby="promo-title">
+  <div class="wrap">
+    <p class="eyebrow">Our promotion</p>
+    <h2 id="promo-title">Three promotional artifacts</h2>
+    <div class="promo" style="margin-top:22px">
+      <article class="card">
+        <p class="tag">1 · Digital marketing tool (required)</p>
+        <h3>This website, the waitlist, and the votes</h3>
+        <p>Every page leads to the waitlist, the A/B votes, and the sensor plan. The QR code on the booth poster brings people here, and the site collects the data: waitlist sign-ups, logo votes, style votes, and feedback.</p>
+        <ul><li>Reachable on any phone, any time</li><li>Collects data we can compare</li></ul>
+      </article>
+      <article class="card">
+        <p class="tag">2 · Sales promotion</p>
+        <h3>Student card and limited drops</h3>
+        <p>7% off Lite with a valid student ID, plus a referral code for friends. Limited drops of Full jackets with no subscription give buyers a reason to act now.</p>
+        <ul><li>Rewards early buyers</li><li>Spreads by word of mouth</li></ul>
+      </article>
+      <article class="card">
+        <p class="tag">3 · Personal selling</p>
+        <h3>Booth and "try the heat" demo</h3>
+        <p>A booth poster with a QR code, and a demo at home games and winter events. Student ambassadors explain Lite and Full, then sign people up for the waitlist and the sensor plan.</p>
+        <ul><li>Face to face, with the jacket in hand</li><li>Builds trust in person</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH: statements first, one chart -->
+<section id="research" aria-labelledby="research-title">
+  <div class="wrap">
+    <p class="eyebrow">Our research</p>
+    <h2 id="research-title">What our research tells us</h2>
+    <p class="sec-intro">Each claim on this site is backed by a statement from our research. We use one chart, for the price result, because it is easiest to see as a picture.</p>
+    <div class="split">
+      <div class="stats">
+        <div class="stat"><strong>35 students</strong><span>Price survey: the highest price each would pay for a heated jacket.</span></div>
+        <div class="stat"><strong>69%</strong><span>named $149 or less. The largest group (60%) named $100 to $149.</span></div>
+        <div class="stat"><strong>4 competitors</strong><span>ORORO, Milwaukee, The North Face, and Patagonia, compared on price, product, place, promotion, and service.</span></div>
+        <div class="stat"><strong>3 surveys</strong><span>A logo A/B test, a style A/B test, and a price and feedback survey. Results are pending.</span></div>
+      </div>
+      <figure>
+        <div class="chart-wrap">
+          <svg viewBox="0 0 480 270" role="img" aria-labelledby="priceChartTitle priceChartDesc">
+            <title id="priceChartTitle">Highest price students would pay for a heated jacket</title>
+            <desc id="priceChartDesc">Bar chart of 35 students. Under $100: 9 percent. $100 to $149: 60 percent. $150 to $199: 29 percent. $200 to $249: 3 percent.</desc>
+            <line x1="40" y1="220" x2="450" y2="220" stroke="#8A8880" stroke-width="2"/>
+            <rect x="70" y="195.6" width="80" height="24.4" fill="#512500"/>
+            <rect x="160" y="57.1" width="80" height="162.9" fill="#D7263D"/>
+            <rect x="250" y="141.3" width="80" height="78.7" fill="#512500"/>
+            <rect x="340" y="211.9" width="80" height="8.1" fill="#512500"/>
+            <g font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#2B2A26" text-anchor="middle">
+              <text x="110" y="186">9%</text>
+              <text x="200" y="48">60%</text>
+              <text x="290" y="132">29%</text>
+              <text x="380" y="202">3%</text>
+            </g>
+            <g font-family="Inter, Arial, sans-serif" font-size="14" fill="#55544D" text-anchor="middle">
+              <text x="110" y="244">Under $100</text>
+              <text x="200" y="244">$100 to $149</text>
+              <text x="290" y="244">$150 to $199</text>
+              <text x="380" y="244">$200 to $249</text>
+            </g>
+          </svg>
+        </div>
+        <figcaption>Highest price students said they would pay for a heated jacket (35 students). Red marks $100 to $149, where most answers fell.</figcaption>
+      </figure>
+    </div>
+
+    <h3 style="margin-top:32px">What we learned</h3>
+    <div class="grid two">
+      <article class="card"><h3>Price</h3><p>69% named $149 or less. Six of seven Lite styles sit at or under $149, and four of seven Full styles sit above it, so Lite gives students a lower way in. $149 is a survey point, not a ceiling, so buyers have options at each budget.</p></article>
+      <article class="card"><h3>Competition</h3><p>Heated brands look like workwear, and premium brands cost $230 to $450+. We found a gap for high-quality clothing for active street use, with premium stitching, at a student price.</p></article>
+      <article class="card"><h3>What buyers value</h3><p>Our consumer research ranks style first, then battery life, price, heat, comfort, and washability. So our ads lead with style, and the booth shows the warmth.</p></article>
+      <article class="card"><h3>Logo test</h3><p>Which mascot fits a warm, durable brand best: Caribou, Canadian Lynx, or Woolly Mammoth. Results are pending.</p></article>
+    </div>
+    <p style="margin-top:24px">
+      <!-- HYPOTHESIS LINK: paste your Google Doc link in place of "#hypothesis-template" in the href below, keeping the quotes. Keep target and rel so it opens in a new tab. -->
+      <a class="btn btn-ghost" href="#hypothesis-template" target="_blank" rel="noopener">Hypothesis testing template</a>
+    </p>
+  </div>
+</section>
+
+<!-- VOTE: separate A/B tests for the logo and the clothing styles -->
+<section class="tinted" id="vote" aria-labelledby="vote-title">
+  <div class="wrap">
+    <p class="eyebrow">Help us choose</p>
+    <h2 id="vote-title">Three short surveys</h2>
+    <p class="sec-intro">Each test is its own form, so each has its own results. Answers are anonymous: the votes do not ask for a name or email. Forms open in a new tab.</p>
+    <div class="vote">
+      <article class="card" id="logo-test">
+        <span class="badge">About 1 minute · A/B</span>
+        <h3>Logo test: which mascot is best?</h3>
+        <p>Caribou, Canadian Lynx, or Woolly Mammoth. You compare two at a time. The winner becomes our final logo.</p>
+        <!-- FORM LINK (logo test): paste your Google Form link in place of "#logo-test" in the href below, keeping the quotes. Keep target and rel so it opens in a new tab. -->
+        <a class="btn btn-red" href="#logo-test" target="_blank" rel="noopener">Take the logo test</a>
+      </article>
+      <article class="card" id="style-test">
+        <span class="badge">About 2 minutes · A/B</span>
+        <h3>Style test: which design do you prefer?</h3>
+        <p>Pick the better design in each pair, then rate each design from 1 to 10. The results decide which styles go into our first run.</p>
+        <!-- FORM LINK (style test): paste your Google Form link in place of "#style-test" in the href below, keeping the quotes. Keep target and rel so it opens in a new tab. -->
+        <a class="btn btn-red" href="#style-test" target="_blank" rel="noopener">Take the style test</a>
+      </article>
+      <article class="card" id="feedback">
+        <span class="badge">About 2 minutes</span>
+        <h3>Price and feedback</h3>
+        <p>For Lite and for Full: at what price does a jacket seem too cheap, a bargain, expensive but worth it, or too expensive to consider?</p>
+        <!-- FORM LINK (price and feedback form): paste your Google Form link in place of "#feedback" in the href below, keeping the quotes. Keep target and rel so it opens in a new tab. -->
+        <a class="btn btn-sage" href="#feedback" target="_blank" rel="noopener">Share feedback</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- WAITLIST -->
+<section id="waitlist" aria-labelledby="wait-title">
+  <div class="wrap">
+    <div class="waitlist">
+      <div>
+        <p class="eyebrow" style="color:var(--tint)">Join the waitlist</p>
+        <h2 id="wait-title">Get launch news and pick your style</h2>
+        <p>The waitlist asks for your line, your first style and size, and your email. We use your email only for launch news and limited drops.</p>
+      </div>
+      <div>
+        <ul>
+          <li>Choose Lite or Full</li>
+          <li>Pick a style and size</li>
+          <li>Be first to hear about limited drops</li>
+        </ul>
+        <p style="margin-top:18px">
+          <!-- FORM LINK (waitlist): paste your Google Form link in place of "#waitlist" in the href below, keeping the quotes. Keep target and rel so it opens in a new tab. -->
+          <a class="btn btn-sage" href="#waitlist" target="_blank" rel="noopener">Join the waitlist</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Q&A: the teacher's assessment questions. TODO items need results before the fair. -->
+<section class="alt" id="qa" aria-labelledby="qa-title">
+  <div class="wrap">
+    <p class="eyebrow">Q&amp;A</p>
+    <h2 id="qa-title">Questions and answers</h2>
+    <p class="sec-intro">Tap a question to see our answer.</p>
+
+    <h3 class="qa-group">Target market and research · Tasks 1 to 3</h3>
+    <details>
+      <summary>Who is your ideal customer, and what evidence supports that choice?</summary>
+      <p>Our core is college students on large northern campuses, who get cold on campus and at outdoor games. Students are our first buyers. Working adults and northern families come next. Evidence: the 35-student price survey and the competitor review.</p>
+    </details>
+    <details>
+      <summary>What was the most surprising finding from your market research?</summary>
+      <p><span class="todo">TODO</span> Add the finding that surprised you most, from the survey results.</p>
+    </details>
+    <details>
+      <summary>How did customer feedback change or confirm one of your original assumptions?</summary>
+      <p>It changed our price plan. We started with a $99 to $183 range. Most students named $149 or less, so we priced every style on its own cost: Lite at $114 to $154, and Full at $124 to $179 at launch.</p>
+    </details>
+    <details>
+      <summary>What makes your product more appealing to your target market than a competitor's product?</summary>
+      <p>Premium stitching and heated panels in cuts made for active street use, at a student price. Other heated jackets are bulky workwear, and premium jackets have no heat.</p>
+    </details>
+
+    <h3 class="qa-group">Product, branding and positioning · Task 4</h3>
+    <details>
+      <summary>What is your product's strongest value proposition?</summary>
+      <p>Warm, well-made clothing for active street use, for every generation: heated panels, premium fabric, and flat seams, from $114. Full adds sensors and an app that learns how warm you like to be.</p>
+    </details>
+    <details>
+      <summary>What did your MVP testing reveal about product-market fit?</summary>
+      <p>The MVP test shows 10 to 15 designs in pairs, rated from 1 to 10. <span class="todo">TODO</span> Add the winning designs and the average ratings from the style test.</p>
+    </details>
+    <details>
+      <summary>How does your branding appeal to your target customers?</summary>
+      <p>The sage, mint, brown, and red palette, with a deep pine accent, feels warm and natural. The logo is being tested against Caribou, Canadian Lynx, and Woolly Mammoth. The slogan "Sleek. Affordable. Instant warmth." speaks to style and price.</p>
+    </details>
+    <details>
+      <summary>How have you positioned your product differently from competitors?</summary>
+      <p>As the warm, well-made option for every generation. Not bulky workwear, and not premium-priced outerwear without heat.</p>
+    </details>
+
+    <h3 class="qa-group">Pricing strategy · Task 5</h3>
+    <details>
+      <summary>How did you determine your product's price?</summary>
+      <p>Each style is priced from its own cost, not one flat price. Lite earns about 17% to 19% at list price, and at least 10% after the 7% student card. Full stays within 5% of break-even at launch, then rises for new buyers after two years. We round to prices that look right on a screen, so every style has its own margin. The $149 mark from our survey is a guide, not a ceiling.</p>
+    </details>
+    <details>
+      <summary>What pricing strategy are you using, and why?</summary>
+      <p>Two lines, two jobs. Lite earns a profit on every sale. Full uses penetration pricing to win students, then earns through the sensor plan and later price increases. A limited no-subscription drop is priced for about a 35% margin.</p>
+    </details>
+    <details>
+      <summary>How does your price compare to competitors, and what justifies the difference?</summary>
+      <p>Lite starts at $114, below ORORO's $150 starting price. Full launches at $124 to $179, below Milwaukee's $200 starting price and the premium brands at $230 and up. After two years, new-buyer Full prices rise to $149 to $209, still below the premium brands. The difference is our street-inspired design, premium stitching, and heating at a student price, not a premium brand name.</p>
+    </details>
+    <details>
+      <summary>If your target customers considered your product too expensive, how would you respond?</summary>
+      <p>Point them to Lite, which starts at $114 and has a student card (7% off Lite) and a referral code. Full's sensor plan falls from $3.49 to $1.49 a month after two years. Prices run from $114 to $209 across the lineup, and $149 is a survey point, not a ceiling, so buyers have options at each budget. We would adjust based on the price and feedback survey.</p>
+    </details>
+
+    <h3 class="qa-group">Place and channels · Task 6</h3>
+    <details>
+      <summary>Where and how will customers purchase your product?</summary>
+      <p>Our online store, and bulk orders from northern colleges sold alongside their school apparel. Later, selected retailers.</p>
+    </details>
+    <details>
+      <summary>Why is your chosen distribution channel appropriate for your target market?</summary>
+      <p>Students already buy college apparel on campus, so a college partnership reaches them where they shop and builds credibility before we spend on ads. Our online store then reaches working adults and families who do not shop on campus.</p>
+    </details>
+    <details>
+      <summary>What is one advantage and one risk of your distribution strategy?</summary>
+      <p>Advantage: bulk college orders bring early volume and reviews. Risk: we depend on colleges approving the product, so one decision can delay sales.</p>
+    </details>
+    <details>
+      <summary>If your business experienced rapid growth, how might your distribution strategy need to change?</summary>
+      <p>We would add retailers, grow our online store and fulfillment, and move from one-off college deals to standard wholesale terms.</p>
+    </details>
+
+    <h3 class="qa-group">Promotion and marketing · Task 7</h3>
+    <details>
+      <summary>Which promotional tool do you believe will be most effective, and why?</summary>
+      <p>Personal selling at the booth. Students feel the heat in person, then join the waitlist online. The website is the digital tool that supports the booth.</p>
+    </details>
+    <details>
+      <summary>How did consumer behavior influence your promotional strategy?</summary>
+      <p>Our research ranks style first, so our ads lead with look. The booth shows the warmth, which buyers rank lower but still value.</p>
+    </details>
+    <details>
+      <summary>What principle of persuasion (Cialdini) did you incorporate into your sales strategy?</summary>
+      <p>Social proof. Student ambassadors wear the jacket on campus, and the referral code shows classmates that others already buy it.</p>
+    </details>
+    <details>
+      <summary>How do you plan to build and maintain relationships with your customers?</summary>
+      <p>Two strategies: student ambassadors on each campus, and a referral program with discounts. We also keep waitlist members updated on launch news and limited drops.</p>
+    </details>
+
+    <h3 class="qa-group">Evaluation and reflection · Final Project</h3>
+    <details>
+      <summary>Which marketing decision was most strongly influenced by your research?</summary>
+      <p>Pricing each style on its own cost, instead of one flat price per line, after the price survey.</p>
+    </details>
+    <details>
+      <summary>What was the biggest change you made to your marketing plan, and why?</summary>
+      <p>We moved from one price per line to a price for every style. We also made the sensor plan a clear part of Full, with a limited no-subscription drop as the high-margin option.</p>
+    </details>
+    <details>
+      <summary>What is the greatest weakness or risk in your current marketing strategy?</summary>
+      <p>Runtimes and warmth are estimates until we test them in cold weather. The college-first plan depends on partner approval. Four of seven Full styles sit above the $149 most students named at launch, and the sensor plan's margin depends on members staying subscribed.</p>
+    </details>
+    <details>
+      <summary>If you had additional time or resources, what would you test or improve before launching?</summary>
+      <p>Real battery life in cold weather, heat across all zones, the logo and style results, and whether students will pay for the sensor plan and for Full styles above $149.</p>
+    </details>
+    <details>
+      <summary>All partnerships: What is one marketing decision you made because of your research that you might have made differently without that evidence?</summary>
+      <p>Setting Full near break-even at launch. Without the research, we might have priced Full for profit from the start. The margin math shows that Full earns its profit later, through the sensor plan and the after-two-years price.</p>
+    </details>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>ThermoJacket</strong> is a student marketing project. Prices, margins, app features, specifications, materials, runtimes, and warranty terms are proposals until supplier samples, software development, and testing confirm them.</p>
+    <p>Survey results come from our class research. Runtime figures are estimates until we test them.</p>
+    <p>Jacket images are concept renders until product photos are ready. Background photos are from Unsplash: Steven Wright (city at night), Deep Doshi (city by day), and Cristina Gottardi (wilderness).</p>
+    <p><a href="#top">Back to top</a></p>
+  </div>
+</footer>
+
+<!-- Phone quick actions (hidden on laptops and tablets) -->
+<nav class="dock" aria-label="Quick actions">
+  <a class="btn btn-sage" href="#vote">Vote</a>
+  <a class="btn btn-red" href="#waitlist">Join waitlist</a>
+</nav>
+
+<script>
+/* ---------- Background scenes ----------
+   Photos go in an images folder next to this file:
+   images/city.jpg, images/city-day.jpg, and images/wilderness.jpg
+   If a photo is missing, the gradient behind it shows instead. */
+const SCENES = {
+  night: 'url("images/city.jpg")',
+  day:   'url("images/city-day.jpg")',
+  wild:  'url("images/wilderness.jpg")'
+};
+const splash = document.querySelector(".splash");
+document.querySelectorAll("[data-scene]").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    const key = btn.dataset.scene;
+    splash.style.setProperty("--scene", SCENES[key]);
+    document.querySelectorAll("[data-scene]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b === btn));
+    });
+  });
+});
+</script>
+</body>
+</html>
